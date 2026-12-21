@@ -137,3 +137,66 @@ Table Name - transaction_items
 - [ ] Freight and commission validation
 - [ ] Referential integrity verification
 - [ ] Source and output financial reconciliation
+
+## Quantity Standardization and Farmer Data Privacy
+
+**Standard Quantity Unit:** Kilogram (kg)
+
+**Source Units:** Kg, Boxes, Crates
+
+**Source Dataset:** 12 monthly CSV files containing 1,555 records.
+
+### Quantity Conversion Rules
+
+| Source Unit | Conversion Factor | Target Unit | Records |
+|---|---:|---|---:|
+| Kg | 1 | kg | 780 |
+| Boxes | 24 | kg | 615 |
+| Crates | 20 | kg | 160 |
+
+Conversion follows BRD R5 and Section 11, Business Rule 1. Explicit packaging weight overrides take precedence.
+
+### Farmer Identifier Standardization
+
+- Existing farmer codes are mapped to standardized identifiers such as F001 and F002.
+- Farmer names, mobile numbers and village information are excluded from clean outputs.
+- Missing or ambiguous farmer identifiers require identity reconciliation.
+- Raw datasets and private identifier mappings remain outside version control.
+- Logs and repository files must be checked for personal information before release.
+
+### Validation Criteria
+
+- All standardized quantities are expressed in kilograms.
+- No invalid or missing quantity values.
+- Consistent farmer identifiers across monthly datasets.
+- No farmer personal information in published outputs.
+- All source records accounted for.
+
+## Implementation References
+
+- notebooks/quantity_farmer_standardization.ipynb
+- src/data_standardization.py
+- reports/data_quality_note.md
+
+## Validation Results
+
+|  Metric                                         | Result      |
+|-------------------------------------------------|-------------|
+|                                                 |             |    
+|  Source files                                   | 12          |
+|                                                 |             |  
+|  Original records                               |  1,555      |
+|                                                 |             |
+|  Retained records                               |   1,551     |  
+|                                                 |             |
+|  Records set aside for identity review          |       4     |
+|                                                 |             |
+|  Farmer transactions                            |      107    |
+|                                                 |             |
+|  Unique farmer codes                            |        90   |
+|                                                 |             |
+|  Missing farmer IDs in retained farmer records  |      0      |
+|                                                 |             |
+|  Standard quantity unit                         |     kg      |
+
+
