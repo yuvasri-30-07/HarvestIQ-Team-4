@@ -1,0 +1,8 @@
+# Use Python 3.11 or later, 64-bit.
+streamlit==1.68.0
+pandas==3.1.2
+altair==6.4.0
+duckdb==2.0.1
+pandera==0.36.0
+pyarrow==26.0.1
+numpy==2.5.5
