@@ -1,17 +1,94 @@
 
 
+import os
 from pathlib import Path
 import pandas as pd
 import duckdb
 
-data_folder = Path(__file__).parent.parent
+data_folder = Path(
+    os.environ.get(
+        "HARVESTIQ_DATA_DIR",
+        Path(__file__).resolve().parent.parent / "data"
+    )
+)
 csv_files = sorted(data_folder.glob("KHAGS_pattis_*.csv"))
+def parse_dates(s):
+    date_text = s.astype(str).str.strip()
+    iso_mask = date_text.str.match(r"^\d{4}-\d{2}-\d{2}$")
+
+    parsed = pd.Series(
+        pd.NaT, index=s.index, dtype="datetime64[ns]"
+    )
+
+    parsed.loc[iso_mask] = pd.to_datetime(
+        date_text.loc[iso_mask],
+        format="%Y-%m-%d",
+        errors="coerce"
+    )
+
+    parsed.loc[~iso_mask] = pd.to_datetime(
+        date_text.loc[~iso_mask],
+        format="mixed",
+        dayfirst=True,
+        errors="coerce"
+    )
+
+    return parsed
+# Column-level validation rules
+
+def validate_columns(df, file_name):
+    rules = {
+        "TXN_NO": lambda s: s.notna() & s.astype(str).str.strip().ne(""),
+       "TXN_DATE": lambda s: parse_dates(s).notna(),
+        "TYPE": lambda s: s.isin([
+            "Patti", "Sale", "Agent patti",
+            "Collection", "Purchase"
+        ]),
+        "PARTY_CODE": lambda s: pd.Series(True, index=s.index),
+        "PARTY_NAME": lambda s: s.notna() & s.astype(str).str.strip().ne(""),
+        "MOBILE": lambda s: pd.Series(True, index=s.index),
+        "VILLAGE": lambda s: pd.Series(True, index=s.index),
+        "VARIETY": lambda s: s.notna() & s.astype(str).str.strip().ne(""),
+        "GRADE": lambda s: s.notna() & s.astype(str).str.strip().ne(""),
+        "QTY": lambda s: pd.to_numeric(s, errors="coerce").gt(0),
+        "UNIT": lambda s: s.notna() & s.astype(str).str.strip().ne(""),
+        "RATE": lambda s: pd.to_numeric(s, errors="coerce").gt(0),
+        "AMOUNT": lambda s: pd.to_numeric(s, errors="coerce").ge(0),
+        "MARKET": lambda s: pd.Series(True, index=s.index),
+      "PAY_DATE": lambda s: (
+    s.isna() | s.astype(str).str.strip().eq("") |
+    parse_dates(s).notna()
+),
+        "REMARKS": lambda s: pd.Series(True, index=s.index),
+        "FREIGHT": lambda s: pd.Series(True, index=s.index),
+        "COMMISSION": lambda s: pd.Series(True, index=s.index),
+    }
+
+    print(f"\nValidation results for: {file_name}")
+
+    for column, check in rules.items():
+        if column not in df.columns:
+            print(f"{column}: FAIL - Column missing")
+            continue
+
+        valid = check(df[column])
+        invalid_count = int((~valid).sum())
+
+        result = "PASS" if invalid_count == 0 else "REVIEW"
+
+        print(
+            f"{column}: {result} | "
+            f"Invalid rows: {invalid_count}"
+        )
 
 # Load all monthly files
 frames = []
 
 for file in csv_files:
     df = pd.read_csv(file)
+
+    validate_columns(df, file.name)
+
     df["SOURCE_FILE"] = file.name
     frames.append(df)
 
@@ -45,7 +122,19 @@ raw_data.loc[test_mask, "SET_ASIDE_REASON"] = (
     "Test-like PARTY_NAME (Demo/TEST/test entry); "
     "matching normal transaction exists with same TXN_NO"
 )
+# Save test-like rows separately
+test_report = raw_data.loc[test_mask].copy()
 
+test_report["REVIEW_REASON"] = (
+    "Test-like PARTY_NAME; matching normal transaction exists "
+    "with same TXN_NO"
+)
+
+test_path = Path(__file__).parent / "test_rows.csv"
+test_report.to_csv(test_path, index=False)
+
+print("\nTest rows report saved:", len(test_report))
+print("Test rows file:", test_path)
 print("\nStatus count:")
 print(raw_data["STATUS"].value_counts())
 
