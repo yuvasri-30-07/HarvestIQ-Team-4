@@ -286,3 +286,55 @@ retains individual market records, varieties, grades,
 
 prices and arrival quantities without aggregating them.
 
+\## 11. Transaction Period Coverage Analysis
+
+
+
+Transaction data period:
+
+16-12-2025 to 30-11-2026
+
+
+
+Total calendar days: 350
+
+
+
+Market-wise coverage within the transaction period:
+
+
+
+| Market | Records | Available Dates | No-record Days |
+
+|---|---:|---:|---:|
+
+| APMC Azadpur | 829 | 276 | 74 |
+
+| SMY Parala | 101 | 100 | 250 |
+
+| SMY Bhattakufar | 85 | 85 | 265 |
+
+
+
+The Agmarknet data does not provide complete daily
+
+coverage for the transaction period.
+
+
+
+No-record days indicate that no corresponding Apple
+
+record was present in the downloaded report.
+
+They do not indicate zero arrivals.
+
+
+
+Missing dates have not been filled or estimated.
+
+
+
+The coverage analysis is based on unique arrival dates
+
+within the transaction period.
+
