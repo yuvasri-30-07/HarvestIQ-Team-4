@@ -190,3 +190,99 @@ Public market data collection completed.
 
 Data completeness limitations documented.
 
+\## 8. Processed Dataset
+
+
+
+Output file:
+
+data/processed/public\_market\_prices\_apple.csv
+
+
+
+Preparation script:
+
+src/prepare\_public\_market\_data.py
+
+
+
+The script combines Apple Price and Arrival records
+
+for the following markets:
+
+
+
+\- APMC Azadpur
+
+\- SMY Parala
+
+\- SMY Bhattakufar
+
+
+
+Total processed records: 1,049
+
+
+
+| Market | Records |
+
+|---|---:|
+
+| APMC Azadpur | 863 |
+
+| SMY Parala | 101 |
+
+| SMY Bhattakufar | 85 |
+
+
+
+\## 9. Data Quality Validation
+
+
+
+Validation results:
+
+
+
+\- Total records: 1,049
+
+\- Missing values in selected key columns: 0
+
+\- Exact duplicate rows: 0
+
+\- Invalid arrival dates: 0
+
+
+
+\## 10. Data Limitations
+
+
+
+The requested reporting period covers 365 calendar days.
+
+
+
+Available unique dates:
+
+
+
+\- APMC Azadpur: 287
+
+\- SMY Parala: 100
+
+\- SMY Bhattakufar: 85
+
+
+
+Daily historical records are incomplete for all three
+
+markets. Missing dates have not been filled or estimated.
+
+
+
+Original source files are preserved. The processed dataset
+
+retains individual market records, varieties, grades,
+
+prices and arrival quantities without aggregating them.
+
