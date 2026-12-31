@@ -338,3 +338,47 @@ The coverage analysis is based on unique arrival dates
 
 within the transaction period.
 
+\## 12. Additional Official Source Reviewed
+
+
+
+Source:
+
+Himachal Pradesh State Agricultural Marketing Board
+
+
+
+URL:
+
+https://hpsamb.hp.gov.in/shimla\_kinnaur\_arrivals
+
+
+
+The official APMC website provides historical
+
+annual Apple arrival information for Bhatta-kuffer
+
+and Parala markets.
+
+
+
+Available historical period:
+
+2015-16 to 2019-20.
+
+
+
+Limitation:
+
+The published information is annual arrival data
+
+and does not provide the required daily price and
+
+arrival records for December 2025 to November 2026.
+
+
+
+Therefore, it is used only as a supporting reference
+
+and not as a replacement for daily Agmarknet data.
+
